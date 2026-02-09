@@ -1,0 +1,89 @@
+html = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gaming Invite</title>
+    <style>
+        body {
+            background: #020617;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+        .card {
+            background: #0f172a;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            width: 340px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.7);
+            position: relative;
+        }
+        button {
+            margin: 12px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            position: absolute;
+        }
+        .yes {
+            background: #22c55e;
+            color: black;
+            left: 70px;
+            bottom: 25px;
+        }
+        .no {
+            background: #ef4444;
+            color: white;
+            right: 70px;
+            bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1>🎮 Gaming Invite</h1>
+    <p>Will you play Mobile Legends with the boys tonight?</p>
+    <button class="yes" onclick="accept()">YES</button>
+    <button class="no" id="noBtn">NO</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function moveButton() {
+        const maxX = card.clientWidth - noBtn.offsetWidth;
+        const maxY = card.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function accept() {
+        card.innerHTML =
+        "<h1>✅ Accepted</h1><p>Respect. Ranked squad locked 🔥</p>";
+    }
+</script>
+
+</body>
+</html>
+"""
+
+with open("gaming_invite.html", "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("Invite created! Send gaming_invite.html to your friend 😈")
